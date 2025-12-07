@@ -219,7 +219,7 @@ async def execute_voice_prompt(request: Request):
                     callback_response = await client.post(
                         callback_url,
                         json=response_data,
-                        timeout=20.0
+                        timeout=10.0
                     )
                     print(f"[execute-voice-command] Sent response to callback: {callback_url}, status: {callback_response.status_code}, request_id: {request_id}")
                     # callback 성공 시 빈 응답 반환 (callback으로 응답 전송 완료)
@@ -247,7 +247,7 @@ async def execute_voice_prompt(request: Request):
                 await client.post(
                     callback_url,
                     json=error_data,
-                    timeout=20.0
+                    timeout=10.0
                 )
         except Exception as e:
             print(f"[ERROR] Failed to send error to callback: {e}")
